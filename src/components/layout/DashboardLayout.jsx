@@ -1,14 +1,8 @@
-import { ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/contexts/AuthContext";
 import { Navigate } from "react-router-dom";
 
-interface DashboardLayoutProps {
-  children: ReactNode;
-  role: "teacher" | "student";
-}
-
-export const DashboardLayout = ({ children, role }: DashboardLayoutProps) => {
+export const DashboardLayout = ({ children, role }) => {
   const { user } = useAuth();
 
   if (!user || user.role !== role) {

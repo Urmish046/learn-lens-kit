@@ -3,11 +3,7 @@ import { Home, User, BookOpen, PlusCircle, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 
-interface SidebarProps {
-  role: "teacher" | "student";
-}
-
-export const Sidebar = ({ role }: SidebarProps) => {
+export const Sidebar = ({ role }) => {
   const { logout } = useAuth();
 
   const teacherLinks = [
