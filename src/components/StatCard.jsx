@@ -1,14 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { LucideIcon } from "lucide-react";
 
-interface StatCardProps {
-  title: string;
-  value: number;
-  icon: LucideIcon;
-  iconColor?: string;
-}
-
-export const StatCard = ({ title, value, icon: Icon, iconColor = "text-primary" }: StatCardProps) => {
+export const StatCard = ({ title, value, icon: Icon, iconColor = "text-primary" }) => {
   return (
     <Card className="border-border shadow-md hover:shadow-lg transition-shadow">
       <CardContent className="p-6">

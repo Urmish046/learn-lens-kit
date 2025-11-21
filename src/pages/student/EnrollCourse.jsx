@@ -13,7 +13,7 @@ const EnrollCourse = () => {
   const student = students.find((s) => s.id === user?.id);
   const availableCourses = courses.filter((c) => !student?.enrolledCourses.includes(c.id));
 
-  const handleEnroll = (courseId: string) => {
+  const handleEnroll = (courseId) => {
     if (student) {
       setStudents(
         students.map((s) =>

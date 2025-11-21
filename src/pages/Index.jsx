@@ -9,14 +9,6 @@ import { GraduationCap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
-interface RegisteredUser {
-  id: string;
-  name: string;
-  email: string;
-  password: string;
-  role: "teacher" | "student";
-}
-
 const Index = () => {
   const navigate = useNavigate();
   const { login, user } = useAuth();
@@ -28,7 +20,7 @@ const Index = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"teacher" | "student">("student");
+  const [role, setRole] = useState("student");
 
   useEffect(() => {
     if (user) {
@@ -40,18 +32,18 @@ const Index = () => {
     }
   }, [user, navigate]);
 
-  const getRegisteredUsers = (): RegisteredUser[] => {
+  const getRegisteredUsers = () => {
     const users = localStorage.getItem("registeredUsers");
     return users ? JSON.parse(users) : [];
   };
 
-  const saveRegisteredUser = (user: RegisteredUser) => {
+  const saveRegisteredUser = (user) => {
     const users = getRegisteredUsers();
     users.push(user);
     localStorage.setItem("registeredUsers", JSON.stringify(users));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     // Validation
@@ -88,7 +80,7 @@ const Index = () => {
       }
 
       // Register new user
-      const newUser: RegisteredUser = {
+      const newUser = {
         id: Date.now().toString(),
         name,
         email,
@@ -137,7 +129,7 @@ const Index = () => {
     setRole("student");
   };
 
-  const handleDialogChange = (open: boolean) => {
+  const handleDialogChange = (open) => {
     setShowDialog(open);
     if (!open) {
       resetForm();
@@ -228,7 +220,7 @@ const Index = () => {
                 <select
                   id="role"
                   value={role}
-                  onChange={(e) => setRole(e.target.value as "teacher" | "student")}
+                  onChange={(e) => setRole(e.target.value)}
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <option value="student">Student</option>

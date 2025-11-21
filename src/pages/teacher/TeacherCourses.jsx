@@ -31,7 +31,7 @@ const TeacherCourses = () => {
   const navigate = useNavigate();
   const [courses, setCourses] = useState(initialCourses);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
+  const [selectedCourse, setSelectedCourse] = useState(null);
 
   const teacherCourses = courses.filter((c) => c.teacherId === user?.id);
 

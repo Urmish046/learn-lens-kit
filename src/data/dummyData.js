@@ -1,27 +1,4 @@
-export interface Teacher {
-  id: string;
-  name: string;
-  email: string;
-  courses: string[];
-}
-
-export interface Student {
-  id: string;
-  name: string;
-  email: string;
-  enrolledCourses: string[];
-}
-
-export interface Course {
-  id: string;
-  title: string;
-  description: string;
-  teacherId: string;
-  teacherName: string;
-  studentIds: string[];
-}
-
-export const teachers: Teacher[] = [
+export const teachers = [
   {
     id: "t1",
     name: "Dr. Sarah Johnson",
@@ -36,7 +13,7 @@ export const teachers: Teacher[] = [
   },
 ];
 
-export const students: Student[] = [
+export const students = [
   {
     id: "s1",
     name: "Emma Williams",
@@ -69,7 +46,7 @@ export const students: Student[] = [
   },
 ];
 
-export const courses: Course[] = [
+export const courses = [
   {
     id: "c1",
     title: "Web Development Fundamentals",

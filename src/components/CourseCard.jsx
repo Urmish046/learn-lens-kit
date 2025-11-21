@@ -2,16 +2,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { BookOpen, Users } from "lucide-react";
 
-interface CourseCardProps {
-  title: string;
-  description: string;
-  teacherName?: string;
-  studentCount: number;
-  onAction: () => void;
-  actionLabel: string;
-  actionVariant?: "default" | "destructive" | "outline";
-}
-
 export const CourseCard = ({
   title,
   description,
@@ -20,7 +10,7 @@ export const CourseCard = ({
   onAction,
   actionLabel,
   actionVariant = "default",
-}: CourseCardProps) => {
+}) => {
   return (
     <Card className="border-border shadow-md hover:shadow-lg transition-shadow">
       <CardHeader>

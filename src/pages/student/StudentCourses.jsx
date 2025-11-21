@@ -29,7 +29,7 @@ const StudentCourses = () => {
   const { user } = useAuth();
   const [students, setStudents] = useState(initialStudents);
   const [dropDialogOpen, setDropDialogOpen] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
+  const [selectedCourse, setSelectedCourse] = useState(null);
 
   const student = students.find((s) => s.id === user?.id);
   const enrolledCourses = courses.filter((c) => student?.enrolledCourses.includes(c.id));
